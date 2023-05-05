@@ -3,7 +3,7 @@ The Flogger Manual
 
 How to use Flogger effectively to improve debugging and code maintainability.
 
-* [Background](background.md)
+* [Background](Background.md)
     * Motivation and History
         * Why Did Google Need Flogger?
         * Benefits of a Unified Logging API
@@ -12,7 +12,7 @@ How to use Flogger effectively to improve debugging and code maintainability.
         * Instantiating Loggers
         * Platform and Initialization
 
-* [Installing Flogger](installation.md)
+* [Installing Flogger](InstallingFlogger.md)
     * Maven Dependencies
     * Choosing Your Backend
 
