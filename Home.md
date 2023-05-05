@@ -16,13 +16,13 @@ How to use Flogger effectively to improve debugging and code maintainability.
     * Maven Dependencies
     * Choosing Your Backend
 
-* [Basic Usage](Basic_Usage.md)
+* [Basic Usage](Basic-Usage.md)
     * Hello World
     * Rate Limiting
     * Tags and Metadata
         * Custom Metadata Keys
 
-* [Advanced Usage](advanced_usage.md)
+* [Advanced Usage](Advanced-Usage.md)
     * Contexts and Scopes
         * Scoped Tags and Metadata
         * Log Level Control
@@ -34,17 +34,17 @@ How to use Flogger effectively to improve debugging and code maintainability.
     * Custom Formatting
     * Procedural Metadata Keys
 
-* [Writing a new backend](new_backend.md)
+* [Writing New Backends](Writing-New-Backends.md)
     * Backend API and Principles
     * Message Formatting and Metadata Handling
     * Custom Behaviour via Metadata
     * Multiple Logging Backends
 
-* [Writing a New Fluent Logger](new_logger.md)
+* [Writing New Fluent Loggers](Writing-New-Fluent-Loggers.md)
     * Pros and Cons
     * Creating a New Format Syntax
     * Extending the API
 
-* [Advanced How To](howto.md)
+* [Advanced How To](Advanced-How-To.md)
     * Per Request Logging Configuration
     * Structured Logging
