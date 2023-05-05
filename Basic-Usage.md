@@ -1,5 +1,3 @@
-# Basic Usage
-
 ## Hello World
 
 ## Rate Limiting

@@ -1,5 +1,3 @@
-# Background
-
 ## Motivation and History
 
 ### Why Did Google Need Flogger?

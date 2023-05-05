@@ -1,5 +1,3 @@
-# Writing New Backends
-
 ## Backend API and Principles
 
 ## Message Formatting

@@ -1,5 +1,3 @@
-# Advanced Usage
-
 ## Contexts and Scopes
 
 ### Scoped Tags and Metadata
