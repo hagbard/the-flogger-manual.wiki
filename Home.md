@@ -12,11 +12,11 @@ How to use Flogger effectively to improve debugging and code maintainability.
         * Instantiating Loggers
         * Platform and Initialization
 
-* [Installing Flogger](InstallingFlogger.md)
+* [Installing Flogger](Installing-Flogger.md)
     * Maven Dependencies
     * Choosing Your Backend
 
-* [Basic Usage](basic_usage.md)
+* [Basic Usage](Basic_Usage.md)
     * Hello World
     * Rate Limiting
     * Tags and Metadata
