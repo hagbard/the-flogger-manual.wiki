@@ -2,13 +2,13 @@
 
 ### [[Motivation and History|Background#motivation-and-history]]
 
-* [[Why Did Google Need Flogger?|Background#why-did-google-need-flogger]]
+* [[Why Was Flogger Created?|Background#why-was-flogger-created]]
 * [[Benefits of a Unified Logging API|Background#benefits-of-a-unified-logging-api]]
 
 ### [[API Design Choices|Background#api-design-choices]]
 
-* [[Fluent API Choices|Background#fluent-api-choices]]
 * [[Instantiating Loggers|Background#instantiating-loggers]]
+* [[Fluent API Choices|Background#fluent-api-choices]]
 * [[Platform and Initialization|Background#platform-and-initialization]]
 
 # [[Installing Flogger]]
