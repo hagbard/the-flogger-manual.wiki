@@ -213,4 +213,4 @@ when logging will definitely occur.
 
 While `lazy()` can cause small allocations to be made, it is better integrated with features like
 rate limiting, and will generally produce simpler and more maintainable code. In all but the
-tightest inner loops, users should generally prefer using `lazy()`.
+tightest inner loops or most complex cases, you should generally prefer using `lazy()`.
