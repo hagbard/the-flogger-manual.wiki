@@ -29,11 +29,12 @@
 
 # [[Advanced Usage]]
 
-### [[Contexts and Scopes|Advanced-Usage#contexts-and-scopes]]
+### [[Metadata, Contexts and Scopes|Advanced-Usage#metadata-contexts-and-scopes]]
 
+* [[Simple Metadata|Advanced-Usage#simple-metadata]]
+* [[Logging Contexts|Advanced-Usage#logging-contexts]]
 * [[Scoped Tags and Metadata|Advanced-Usage#scoped-tags-and-metadata]]
 * [[Log Level Control|Advanced-Usage#log-level-control]]
-* [[Grpc Context Propagation|Advanced-Usage#grpc-context-propagation]]
 
 ### [[Log Aggregation|Advanced-Usage#log-aggregation]]
 
@@ -44,6 +45,8 @@
 ### [[Custom Formatting|Advanced-Usage#custom-formatting]]
 
 ### [[Procedural Metadata|Advanced-Usage#procedural-metadata]]
+
+### [[Grpc Context Propagation|Advanced-Usage#grpc-context-propagation]]
 
 # [[Writing New Backends]]
 

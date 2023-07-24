@@ -1,3 +1,6 @@
+For working code examples for basic usage, see
+[BasicExamples.java](https://github.com/hagbard/the-flogger-manual/blob/main/src/main/java/net/goui/flogger/examples/BasicExamples.java).
+
 ## Hello World
 
 The simplest use of Flogger's API is to log a formatted message, at a specified log level.
@@ -7,7 +10,7 @@ The simplest use of Flogger's API is to log a formatted message, at a specified 
 logger.atInfo().log("Hello World");
 ```
 
-Or:
+Or, with a formatted argument:
 
 ```java
 logger.atInfo().log("Hello %s World", variable);
@@ -15,8 +18,7 @@ logger.atInfo().log("Hello %s World", variable);
 <!-- @formatter:on -->
 
 > **Note**
-> The format syntax for `FluentLogger` is 100% compatible with Java's "printf" syntax (but other
-> fluent loggers can be created with different syntax).
+> The format syntax for `FluentLogger` is 100% compatible with Java's "printf" syntax.
 
 Additionally, if you have a printf format message and argument array, you can call the
 `logVarargs()` method to format this directly. These API decisions are discussed in depth in
@@ -97,13 +99,10 @@ This is good for testing, but can also be good when using contexts to enable add
 statement encountered in a specific context. See [Advanced Usage](Advanced-Usage.md) for more
 information.
 
-> **TODO**
-> A add docs and helper classes to make this trivial in JUnit.
-
 ### Design Notes
 
 It is tempting to ask why the `atMostEvery(int, TimeUnit)` does not use a `Duration` to represent
-its rate limit period. There are actually several reasons for this:
+its rate limit period. There are several reasons for this:
 
 1. The existence of that method predates the existence of the `java.time` package. Flogger still
    supports Java 7 (JDK 1.7) in which `java.time` is not present.
