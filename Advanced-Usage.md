@@ -155,13 +155,108 @@ debugging needs.
 
 ## Log Aggregation
 
+Now you've had an introduction to metadata and contexts, it's time to introduce the next
+mechanism to help improve your debug logs.
+
+Log aggregation allows stateful log statements (e.g. those with rate limiting or other per
+log-site state) to be aggregated according to a given "aggregation key". This technique only
+works for stateful log statements however, and otherwise has no effect.
+
 ### Common Use Cases
+
+The commonest example of log aggregation is using the `per(...)` method in Flogger's fluent API to
+specify different rate limiting for different enum values.
+
+Consider a log statement which is attempting to record warnings for some request:
+
+<!-- @formatter:off -->
+```java
+logger.atWarning()
+    .atMostEvery(30, SECONDS)
+    .log("Error in request (type=%s): %s", requestTypeEnum, requestData);
+```
+<!-- @formatter:on -->
+
+When there are several request types, and especially if one type creates most of the warnings,
+it is possible that uncommon request types will never appear in the logs. This is a
+potential problem with any log statement rate limiting, but with Flogger you can use log
+aggregation to avoid it:
+
+<!-- @formatter:off -->
+```java
+logger.atWarning()
+    .atMostEvery(30, SECONDS)
+    .per(requestTypeEnum)
+    .log("Error in request: %s", requestData);
+```
+<!-- @formatter:on -->
+
+This ensures that rate limiting is applied separately for each value of `requestTypeEnum` and
+ensures each distinct type that's logged will appear.
 
 ### Scope Providers and Per Request Logging
 
+By extending this concept to use contexts and metadata however, we can make it even more useful.
+A `LoggingScopeProvider` is an API from which new scopes can be created, and which can be attached
+to contexts via a `ScopeType` instance. The most common `ScopeType` is `ScopeType.REQUEST`, but
+other values can be created as needed.
+
+To bind a `ScopeType` instance to a context, simply pass it to the context builder:
+
+<!-- @formatter:off -->
+```java
+Result result = ScopedLoggingContext.newContext(REQUEST)
+    .withTags(Tags.of("request_id", request.getId()))
+    .call(() -> execute(request));
+```
+<!-- @formatter:on -->
+
+Now, for any stateful log statement inside the context you can do:
+
+<!-- @formatter:off -->
+```java
+logger.atWarning()
+    .atMostEvery(500, MILLISECONDS)
+    .per(REQUEST)
+    .log("Error in request: %s", requestData);
+```
+<!-- @formatter:on -->
+
+This log statement will now be aggregated separately for each context that's created with the
+associate scope type (and if it is executed outside a context for that scope, it is simply not
+aggregated).
+
+With well-defined, project specific scopes, this mechanism can help aggregate stateful logging 
+on a per-context basis and ensure that rate limited log statements are properly represented for
+separate tasks.
+
 ### Caveats and Limitations
 
-## Custom Formatting
+While using metadata and context can be a powerful tool for improving the value of debug logs,
+there are a few minor caveats to bear in mind.
+
+1. Contexts must be strictly nested. This is enforced when using the `run()` or `call()` style 
+   methods, but can be violated when managing the lifecycle of a context explicitly, and failing
+   to manage a context's lifecycle properly will result in undefined behavior.
+
+2. Using a `LogLevelMap` to "force" additional logging in a context has a small overhead for all 
+   log statements, even those not directly affected. It should not cause additional memory 
+   allocations, but might be worth avoiding in the tightest inner loops.
+
+3. The use of `ScopeType` with log aggregation creates an implicit contract between the code 
+   creating the context and the code doing the logging (both must agree on which value to use).
+   This is fine when that code is in the same project, but using `per(<scope-type>)` in a shared
+   library requires that the specific type used is advertised to users of the library, so they
+   can create contexts using it.
+
+4. When using the `per()` method which takes a `LogPerBucketingStrategy`, it is important to avoid
+   using a strategy which produces a lot of unique results. For each unique value passed to the
+   `per()` method of a stateful log statement, a new piece of internal state must be created, and
+   this is held onto forever. This is why enums are recommended as the best approach, since they
+   have only a well bounded finite set of values. A bucketing strategy which allows an unbounded
+   number of values to be used will create a slow, but unbounded, memory leak.
+
+## Custom Metadata Formatting
 
 ## Procedural Metadata
 

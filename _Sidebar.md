@@ -42,7 +42,7 @@
 * [[Scope Providers and Per Request Logging|Advanced-Usage#scope-providers-and-per-request-logging]]
 * [[Caveats and Limitations|Advanced-Usage#caveats-and-limitations]]
 
-### [[Custom Formatting|Advanced-Usage#custom-formatting]]
+### [[Custom Metadata Formatting|Advanced-Usage#custom-metadata-formatting]]
 
 ### [[Procedural Metadata|Advanced-Usage#procedural-metadata]]
 
