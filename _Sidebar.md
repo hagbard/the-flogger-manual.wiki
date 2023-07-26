@@ -30,7 +30,7 @@
 * [[Simple Metadata|Advanced-Usage#simple-metadata]]
 * [[Logging Contexts|Advanced-Usage#logging-contexts]]
 * [[Scoped Metadata and Tags|Advanced-Usage#scoped-metadata-and-tags]]
-* Explicit Lifecycle Control
+* [[Explicit Lifecycle Control|Advanced-Usage#explicit-lifecycle-control]]
 * [[Log Level Control|Advanced-Usage#log-level-control]]
 
 ## [[Log Aggregation|Advanced-Usage#log-aggregation]]
