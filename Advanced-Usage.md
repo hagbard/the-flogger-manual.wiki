@@ -281,7 +281,7 @@ there are a few minor caveats to bear in mind.
    might change over time (e.g. system memory status) it would be strongly advised to cache values 
    with a minimum refresh interval to avoid "thrashing" when log rates are high.
 
-<h2>
+<h2 id="grpc-context-propagation">
 Grpc Context Propagation
 </h2>
 
