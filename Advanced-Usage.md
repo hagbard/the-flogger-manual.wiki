@@ -248,7 +248,7 @@ A few use cases of this might be:
 3. Having a procedural `MetadataKey<Boolean>` which  looks up some current system status value
    (e.g. remaining heap memory). This can then be called as just `with(SHOW_GC_STATUS)`.
 
-### Caveats and Limitations
+## Caveats and Limitations
 
 While using metadata and context can be a powerful tool for improving the value of debug logs,
 there are a few minor caveats to bear in mind.
@@ -281,7 +281,7 @@ there are a few minor caveats to bear in mind.
    might change over time (e.g. system memory status) it would be strongly advised to cache values 
    with a minimum refresh interval to avoid "thrashing" when log rates are high.
 
-### Grpc Context Propagation
+## Grpc Context Propagation
 
 As mentioned above, logging contexts are based on the Google `gRPC context` library. This library
 is part of the broader `gRPC` framework and provides the underlying mechanism for propagating
