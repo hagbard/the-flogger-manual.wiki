@@ -230,20 +230,38 @@ With well-defined, project specific scopes, this mechanism can help aggregate st
 on a per-context basis and ensure that rate limited log statements are properly represented for
 separate tasks.
 
+## Custom Metadata Keys
+
+For simple use cases, `MetadataKey`s are created using the static factory methods in the class. 
+With this can can create "single valued" or "repeated" keys to associate metadata values with.
+
+However, you can also subclass `MetadataKey` and override one of its `emit` methods, which gives 
+you access to the collected metadata values for that key and lets you process them to determine
+which values should actually be emitted.
+
+A few use cases of this might be:
+
+1. Collecting repeated metadata and joining values into a single path-like result (e.g. 
+   "foo/baz/baz").
+2. Using metadata values as system property names, and looking up the value to the return via 
+   `System.getProperty()`.
+3. Having a procedural `MetadataKey<Boolean>` which  looks up some current system status value
+   (e.g. remaining heap memory). This can then be called as just `with(SHOW_GC_STATUS)`.
+
 ### Caveats and Limitations
 
 While using metadata and context can be a powerful tool for improving the value of debug logs,
 there are a few minor caveats to bear in mind.
 
-1. Contexts must be strictly nested. This is enforced when using the `run()` or `call()` style 
+1. Contexts must be strictly nested. This is enforced when using the `run()` or `call()` style
    methods, but can be violated when managing the lifecycle of a context explicitly, and failing
    to manage a context's lifecycle properly will result in undefined behavior.
 
-2. Using a `LogLevelMap` to "force" additional logging in a context has a small overhead for all 
-   log statements, even those not directly affected. It should not cause additional memory 
+2. Using a `LogLevelMap` to "force" additional logging in a context has a small overhead for all
+   log statements, even those not directly affected. It should not cause additional memory
    allocations, but might be worth avoiding in the tightest inner loops.
 
-3. The use of `ScopeType` with log aggregation creates an implicit contract between the code 
+3. The use of `ScopeType` with log aggregation creates an implicit contract between the code
    creating the context and the code doing the logging (both must agree on which value to use).
    This is fine when that code is in the same project, but using `per(<scope-type>)` in a shared
    library requires that the specific type used is advertised to users of the library, so they
@@ -256,9 +274,12 @@ there are a few minor caveats to bear in mind.
    have only a well bounded finite set of values. A bucketing strategy which allows an unbounded
    number of values to be used will create a slow, but unbounded, memory leak.
 
-## Custom Metadata Formatting
-
-## Procedural Metadata
+5. When using custom `MetadataKey`s, care must be taken to ensure that any work done during the
+   `emit` method is efficient, and never locks any user objects. For example, in the case of 
+   looking up system property names (see above), it would be very good practice to cache resolved
+   property values in a `ConcurrentMap` of some kind to avoid repeated look-ups. For values which
+   might change over time (e.g. system memory status) it would be strongly advised to cache values 
+   with a minimum refresh interval to avoid "thrashing" when log rates are high.
 
 ### Grpc Context Propagation
 

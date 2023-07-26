@@ -40,11 +40,10 @@
 
 * [[Common Use Cases|Advanced-Usage#common-use-cases]]
 * [[Scope Providers and Per Request Logging|Advanced-Usage#scope-providers-and-per-request-logging]]
-* [[Caveats and Limitations|Advanced-Usage#caveats-and-limitations]]
 
-### [[Custom Metadata Formatting|Advanced-Usage#custom-metadata-formatting]]
+### [[Custom Metadata Keys|Advanced-Usage#custom-metadata-keys]]
 
-### [[Procedural Metadata|Advanced-Usage#procedural-metadata]]
+### [[Caveats and Limitations|Advanced-Usage#caveats-and-limitations]]
 
 ### [[Grpc Context Propagation|Advanced-Usage#grpc-context-propagation]]
 
